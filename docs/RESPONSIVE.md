@@ -1,0 +1,6 @@
+- Tech Stack: three cards become one column.
+- Projects timeline: the dotted line moves to the left edge, cards go full width, and the illustrations either sit above their card at reduced size or are hidden. Pick one.
+- Contact orbit: scale it down proportionally, don't reflow it.
+- Moon images: full width, keep the aspect ratio.
+- Nav: choose between a compact row and a hamburger.
+- Minimum supported width is 360px, with no horizontal scroll.
