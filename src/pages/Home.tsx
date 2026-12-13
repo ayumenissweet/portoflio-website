@@ -1,4 +1,5 @@
 import { Container } from "../components/Container";
+import { Contacts } from "../components/Contacts";
 import { MoonSurface } from "../components/MoonSurface";
 import ProjectsTimeline from "../components/ProjectsTimeline";
 import { TechStack } from "../components/TechStack";
@@ -39,10 +40,12 @@ export function Home() {
         </Container>
       </section>
       <MoonSurface />
-      <section className="bg-card">
+      <section id="tech" className="bg-card">
         <TechStack></TechStack>
         <ProjectsTimeline></ProjectsTimeline>
       </section>
+      <MoonSurface bottom />
+      <Contacts />
     </main>
   );
 }

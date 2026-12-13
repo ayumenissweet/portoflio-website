@@ -1,0 +1,16 @@
+<svg width="1280" height="262" viewBox="0 0 1280 262" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_57_3)">
+<path d="M0 -12H1280V50C1091.98 180.228 868.713 250 640 250C411.287 250 188.017 180.228 0 50V-12Z" fill="#181D24" stroke="#444A52"/>
+<ellipse opacity="0.094" cx="235" cy="112" rx="37" ry="11" fill="#DCE1E7"/>
+<ellipse opacity="0.83" cx="234.852" cy="111.12" rx="33.3" ry="8.14" fill="#101216"/>
+<ellipse opacity="0.094" cx="755.5" cy="167.5" rx="53.5" ry="14.5" fill="#DCE1E7"/>
+<ellipse opacity="0.83" cx="755.286" cy="166.34" rx="48.15" ry="10.73" fill="#101216"/>
+<ellipse opacity="0.094" cx="1069" cy="104" rx="27" ry="8" fill="#DCE1E7"/>
+<ellipse opacity="0.83" cx="1068.89" cy="103.36" rx="24.3" ry="5.92" fill="#101216"/>
+</g>
+<defs>
+<clipPath id="clip0_57_3">
+<rect width="1280" height="262" fill="white"/>
+</clipPath>
+</defs>
+</svg>
