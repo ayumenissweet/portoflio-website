@@ -1,5 +1,7 @@
 import { Container } from "../components/Container";
-import MoonSurfaceTop from "../assets/Moon Props/moon-surface-top.svg";
+import { MoonSurface } from "../components/MoonSurface";
+import ProjectsTimeline from "../components/ProjectsTimeline";
+import { TechStack } from "../components/TechStack";
 
 const NAME_LETTERS = [
   { char: "A", effect: "origin-bottom hover:scale-y-125 hover:text-accent" },
@@ -16,7 +18,7 @@ export function Home() {
   return (
     <main>
       <section id="about">
-        <Container className="pt-12 md:pt-24 pb-8 md:pd-12">
+        <Container className="pt-12 pb-8 md:pt-24 md:pb-12">
           <div className="flex flex-col gap-6 font-medium md:gap-10">
             <h1 aria-label="Hi, I'm Aymen" className="font-bold text-5xl">
               Hi, I'm{" "}
@@ -36,11 +38,10 @@ export function Home() {
           </div>
         </Container>
       </section>
-      <img src={MoonSurfaceTop}></img>
+      <MoonSurface />
       <section className="bg-card">
-        <Container className="pt-8">
-          <h2>Some Title</h2>
-        </Container>
+        <TechStack></TechStack>
+        <ProjectsTimeline></ProjectsTimeline>
       </section>
     </main>
   );
