@@ -3,27 +3,8 @@
 body {
   font-family: var(--font-sans);
   color: var(--color-foreground);
+  font-size: 1.25rem;
   background-color: var(--color-background);
-}
-
-h1 {
-  display: flex; /* spans become flex items */
-  white-space: pre; /* keeps spaces if you have multiple words */
-}
-
-h1 span {
-  font-size: 3rem;
-  --stretch: 1.8; /* how much the glyph stretches */
-  --glyph-width: 0.6em; /* rough average letter width */
-  transform-origin: left center;
-  transition:
-    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-    margin-right 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-h1 span:hover {
-  transform: scaleX(var(--stretch));
-  margin-right: calc(var(--glyph-width) * (var(--stretch) - 1));
 }
 
 @theme {

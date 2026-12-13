@@ -34,7 +34,7 @@ export function Navbar() {
   }, [isOpen]);
 
   return (
-    <header className="mx-auto w-full max-w-7xl px-6 pt-6 text-foreground sm:px-10 sm:pt-8 md:px-12 md:pt-10 lg:px-16 lg:pt-16 xl:px-32 xl:pt-24">
+    <header className="text-foreground">
       <div className="flex items-center justify-end md:justify-start">
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex items-center gap-14 lg:gap-20 xl:gap-30">
