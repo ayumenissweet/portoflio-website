@@ -21,7 +21,10 @@ export function Home() {
       <section id="about">
         <Container className="pt-12 pb-8 md:pt-24 md:pb-12">
           <div className="flex flex-col gap-6 font-medium md:gap-10">
-            <h1 aria-label="Hi, I'm Aymen" className="font-bold text-5xl">
+            <h1
+              aria-label="Hi, I'm Aymen"
+              className="font-bold text-[clamp(2.25rem,1.4rem+3.6vw,4.5rem)] leading-[1.1]"
+            >
               Hi, I'm{" "}
               {NAME_LETTERS.map(({ char, effect }) => (
                 <span key={char} className={`${letterClasses} ${effect}`}>
@@ -29,10 +32,10 @@ export function Home() {
                 </span>
               ))}
             </h1>
-            <p className="md:max-w-120 font-medium text-[12px] md:text-[20px]">
+            <p className="max-w-[45ch] font-medium text-[clamp(1rem,0.9rem+0.45vw,1.375rem)] leading-relaxed">
               My name is Guerniche Aymen Abderahime, i am a 2nd Ingeniorat in Computer Science
             </p>
-            <p className="md:max-w-120 font-medium text-[12px] md:text-[20px]">
+            <p className="max-w-[45ch] font-medium text-[clamp(1rem,0.9rem+0.45vw,1.375rem)] leading-relaxed">
               I build websites and web apps for businesses in Algeria. As well as create specialized
               software for people.
             </p>

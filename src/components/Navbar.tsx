@@ -13,8 +13,11 @@ const DARK_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28
 const THEME_STORAGE_KEY = "theme";
 const THEME_ANIMATION_MS = 500;
 
+// Fluid link size: 18px on small tablets, grows smoothly, capped at 28px on huge screens.
+const desktopLinkSize = "text-[clamp(1.125rem,0.8rem+0.9vw,1.75rem)]";
+
 const linkClasses = [
-  "relative inline-block font-bold",
+  "relative inline-block whitespace-nowrap font-bold",
   "transition-colors duration-300 hover:text-accent focus-visible:text-accent",
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
   "motion-reduce:transition-none",
@@ -26,7 +29,7 @@ const linkClasses = [
 ].join(" ");
 
 const iconButtonBase =
-  "relative flex size-11 items-center justify-center rounded-md text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "relative flex size-11 shrink-0 items-center justify-center rounded-md text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 // Burger keeps the accent color on hover.
 const burgerButtonClasses = `${iconButtonBase} transition-colors duration-300 hover:text-accent motion-reduce:transition-none`; /** Saved choice first, then the OS preference. Dark is the base theme. */
@@ -90,12 +93,12 @@ export function Navbar() {
 
   return (
     <header className="text-foreground">
-      <div className="flex items-center justify-end md:justify-between">
-        <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-14 lg:gap-20 xl:gap-30">
+      <div className="flex items-center justify-end gap-6 md:justify-between">
+        <nav aria-label="Primary" className="hidden min-w-0 md:block">
+          <ul className="flex items-center gap-[clamp(1.5rem,4vw,5rem)]">
             {NAV_LINKS.map(({ label, href }) => (
               <li key={href}>
-                <a href={href} className={`${linkClasses} text-xl lg:text-2xl xl:text-[2rem]`}>
+                <a href={href} className={`${linkClasses} ${desktopLinkSize}`}>
                   {label}
                 </a>
               </li>
@@ -104,7 +107,7 @@ export function Navbar() {
         </nav>
 
         {/* Mobile: theme toggle sits left of the burger. Desktop: far right. */}
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
             onClick={toggleTheme}
@@ -163,7 +166,7 @@ export function Navbar() {
                 <a
                   href={href}
                   onClick={() => setIsOpen(false)}
-                  className={`${linkClasses} text-xl`}
+                  className={`${linkClasses} text-[clamp(1.125rem,1rem+0.8vw,1.375rem)]`}
                 >
                   {label}
                 </a>

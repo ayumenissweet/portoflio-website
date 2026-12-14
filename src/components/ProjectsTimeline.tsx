@@ -1,3 +1,4 @@
+import { Container } from "./Container";
 import SummerSchool from "../assets/projects-sites/summer-school.png";
 import PuzzleGame from "../assets/projects-sites/omc-canvas.png";
 import Notepad from "../assets/projects-sites/c-project.png";
@@ -41,10 +42,12 @@ const PROJECTS = [
 
 export default function ProjectsTimeline() {
   return (
-    <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 md:px-12 lg:px-16 xl:px-32">
+    <Container>
       <header className="pb-12 min-[760px]:pb-16">
-        <h2 className="text-[2rem] font-bold text-accent">My Projects</h2>
-        <p className="mt-2 max-w-[38rem] text-xl font-medium">
+        <h2 className="text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)] font-bold leading-tight text-accent">
+          My Projects
+        </h2>
+        <p className="mt-2 max-w-[38rem] text-[clamp(1rem,0.92rem+0.4vw,1.25rem)] font-medium">
           Web applications and command-line tools I've built.
         </p>
       </header>
@@ -56,7 +59,7 @@ export default function ProjectsTimeline() {
           return (
             <li
               key={project.name}
-              className={`relative grid grid-cols-1 gap-5 pl-7 before:hidden min-[760px]:grid-cols-2 min-[760px]:items-center min-[760px]:gap-x-16 min-[760px]:pl-0 min-[760px]:before:absolute min-[760px]:before:top-1/2 min-[760px]:before:block min-[760px]:before:border-t min-[760px]:before:border-border min-[760px]:before:opacity-40 min-[760px]:before:content-[''] ${
+              className={`relative grid grid-cols-1 gap-5 pl-7 before:hidden min-[760px]:grid-cols-2 min-[760px]:items-center min-[760px]:gap-x-10 lg:gap-x-16 min-[760px]:pl-0 min-[760px]:before:absolute min-[760px]:before:top-1/2 min-[760px]:before:block min-[760px]:before:border-t min-[760px]:before:border-border min-[760px]:before:opacity-40 min-[760px]:before:content-[''] ${
                 reversed
                   ? "min-[760px]:before:left-1/2 min-[760px]:before:right-0"
                   : "min-[760px]:before:left-0 min-[760px]:before:right-1/2"
@@ -68,13 +71,15 @@ export default function ProjectsTimeline() {
               />
 
               <article
-                className={`relative z-[1] w-full rounded-xl border border-border bg-background p-6 min-[760px]:row-start-1 min-[760px]:max-w-[27rem] min-[760px]:p-8 ${
+                className={`relative z-[1] w-full rounded-xl border border-border bg-background p-5 sm:p-6 min-[760px]:row-start-1 min-[760px]:max-w-[27rem] lg:p-8 ${
                   reversed
                     ? "min-[760px]:col-start-2 min-[760px]:justify-self-end"
                     : "min-[760px]:col-start-1 min-[760px]:justify-self-start"
                 }`}
               >
-                <h3 className="mt-2.5 text-2xl font-bold">{project.name}</h3>
+                <h3 className="mt-2.5 text-[clamp(1.25rem,1.1rem+0.7vw,1.625rem)] font-bold leading-snug">
+                  {project.name}
+                </h3>
                 <p className="mt-3 text-base leading-relaxed">{project.description}</p>
                 {project.role && (
                   <p className="mt-3.5 text-sm leading-relaxed text-muted">
@@ -123,6 +128,6 @@ export default function ProjectsTimeline() {
           );
         })}
       </ol>
-    </div>
+    </Container>
   );
 }
