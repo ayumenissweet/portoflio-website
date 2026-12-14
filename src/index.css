@@ -46,3 +46,15 @@ html.theme-animating *::after {
   --color-foreground: #12161c;
   --color-muted: #5c6675;
 }
+
+@keyframes theme-icon-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  70% {
+    transform: rotate(380deg);
+  } /* overshoots the full turn by 20° */
+  100% {
+    transform: rotate(360deg);
+  } /* settles back to upright */
+}

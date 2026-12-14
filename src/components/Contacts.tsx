@@ -16,7 +16,6 @@ const NAV_LINKS = [
   { label: "Coming Soon", href: "#soon" },
 ] as const;
 
-// `position` is relative to the (cropped) orbit area below: viewBox "0 60 1000 360".
 const CONTACTS = [
   {
     label: "Email",

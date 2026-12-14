@@ -7,8 +7,8 @@ const NAV_LINKS = [
   { label: "Coming Soon", href: "#soon" },
 ] as const;
 
-const LIGHT_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun preview-icon"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>`;
-const DARK_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon preview-icon"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>`;
+const LIGHT_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun preview-icon"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>`;
+const DARK_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon preview-icon"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>`;
 
 const THEME_STORAGE_KEY = "theme";
 const THEME_ANIMATION_MS = 500;
@@ -25,10 +25,11 @@ const linkClasses = [
   "motion-reduce:after:transition-none",
 ].join(" ");
 
-const iconButtonClasses =
-  "relative flex size-11 items-center justify-center rounded-md text-foreground transition-colors duration-300 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none";
+const iconButtonBase =
+  "relative flex size-11 items-center justify-center rounded-md text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-/** Saved choice first, then the OS preference. Dark is the base theme. */
+// Burger keeps the accent color on hover.
+const burgerButtonClasses = `${iconButtonBase} transition-colors duration-300 hover:text-accent motion-reduce:transition-none`; /** Saved choice first, then the OS preference. Dark is the base theme. */
 function getInitialIsLight(): boolean {
   if (typeof window === "undefined") return false;
 
@@ -108,11 +109,11 @@ export function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
-            className={iconButtonClasses}
+            className={`${iconButtonBase} group`}
           >
             <span
               aria-hidden="true"
-              className="flex items-center justify-center"
+              className="flex items-center justify-center group-hover:animate-[theme-icon-spin_700ms_ease-in-out] group-focus-visible:animate-[theme-icon-spin_700ms_ease-in-out] motion-reduce:animate-none"
               dangerouslySetInnerHTML={{
                 __html: isLight ? DARK_ICON : LIGHT_ICON,
               }}
@@ -125,7 +126,7 @@ export function Navbar() {
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
             aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-            className={`${iconButtonClasses} md:hidden`}
+            className={`${burgerButtonClasses} md:hidden`}
           >
             <span aria-hidden="true" className="flex w-6 flex-col gap-1.25">
               <span
