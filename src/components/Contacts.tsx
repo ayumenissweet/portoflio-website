@@ -19,28 +19,28 @@ const NAV_LINKS = [
 const CONTACTS = [
   {
     label: "Email",
-    href: "mailto:hello@example.com",
+    href: "mailto:ayumishaste@gmail.com",
     icon: EmailLogo,
     external: false,
     position: "min-[760px]:left-[31%] min-[760px]:top-[27%]",
   },
   {
     label: "Phone",
-    href: "tel:+213000000000",
+    href: "tel:+213696041061",
     icon: PhoneLogo,
     external: false,
     position: "min-[760px]:left-[77%] min-[760px]:top-[12%]",
   },
   {
     label: "GitHub",
-    href: "https://github.com/your-handle",
+    href: "https://github.com/ayumenissweet",
     icon: GithubLogo,
     external: true,
     position: "min-[760px]:left-[65%] min-[760px]:top-[70%]",
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/213000000000",
+    href: "https://wa.me/213696041061",
     icon: WhatsappLogo,
     external: true,
     position: "min-[760px]:left-[17%] min-[760px]:top-[84%]",
